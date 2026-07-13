@@ -1,0 +1,6 @@
+C'est un texte de test avec des accents: éàèùâêîôûëïüç
+Grüße aus Deutschland! ÄÖÜ äöü ß
+Esto es un texto de prueba: áéíóúñ¿¡
+Português: coração, não, café
+Ελληνικά: Καλημέρα κόσμε
+Русский: Привет мир!

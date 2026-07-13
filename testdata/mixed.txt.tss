@@ -1,0 +1,10 @@
+|* apprv8510m000-浗澵浗志浗钎浗с浗矂浗鑶浘熐浘殾
+|* Main table apprv810 浗涅浘Ｏ浗澵浗志OA浗钎浗с浘愯浗泊, Form Type 4
+|**20241014 developer    浗澵浗志浗瓿浘楓浗φ浘愄浗潒浗ァ浗矂浗鑶
+|**浘愯 tfcmg101.amnt :apprv11.ban3
+|**浘浗署:update.tfcmg101.approved()
+
+declaration:
+	#include <bic_dam>
+	table   tapprv810 |* 浗涅浘Ｏ浗澵浗志OA浗钎浗с浘愯浗泊
+	extern  domain  tfgld.btno  btno.f

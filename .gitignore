@@ -1,0 +1,16 @@
+# Binaries
+*.exe
+dist/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+testdata/*.decoded.txt
+test_output.txt
+test_chinese_encoded.tss

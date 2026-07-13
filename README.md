@@ -1,0 +1,115 @@
+# TSS Encode/Decode Tool
+
+Bidirectional conversion between TSS-encoded binary files and UTF-8 text, for Infor LN/Baan 3GL `.bc` source files.
+
+For the TSS/UTF-T encoding specification, see [TSS-SPEC.md](TSS-SPEC.md).
+
+## Install
+
+```bash
+git clone <repo>
+cd 002-LN-TSS-Decode
+go build -o tss-tool .
+```
+
+Requires Go 1.21+.
+
+## Usage
+
+### Decode (TSS → UTF-8)
+
+```bash
+# Basic
+tss-tool decode input.bc -o output.bc
+
+# With statistics
+tss-tool decode input.bc -o output.bc --stats
+
+# Specify charset for ISO 8859 single-byte range
+tss-tool decode input.bc --charset iso-8859-7
+```
+
+### Encode (UTF-8 → TSS)
+
+```bash
+# Basic (Unicode mode — all non-ASCII uses UTF-T)
+tss-tool encode input.txt -o output.bc
+
+# Legacy mode (prefer locale-specific encoding)
+tss-tool encode input.txt --mode legacy --locale cjk
+```
+
+### Options
+
+| Flag | Description | Default |
+|------|-------------|---------|
+| `-o <file>` | Output file path | `<input>.bc` / `<input>.tss` |
+| `--stats` | Show encode/decode statistics | `false` |
+| `--charset <cs>` | Charset for ISO 8859 range (decode) | `windows-1252` |
+| `--mode` | Encode mode: `unicode` or `legacy` | `unicode` |
+| `--locale` | Legacy locale: `latin`, `greek`, `cyrillic`, `cjk` | `latin` |
+| `--lang zh\|en` | Help language | auto-detect from `LANG` |
+
+### Language
+
+```bash
+# Chinese help
+tss-tool --lang zh
+
+# English help (default)
+tss-tool --lang en
+```
+
+Auto-detects `zh` from `LANG` environment variable (e.g., `LANG=zh_CN.UTF-8`).
+
+## Test Data Generator
+
+```bash
+# Generate multi-language test fixtures
+go run ./gen/ ./testdata/
+```
+
+Generates 7 file pairs (`*.txt` + `*.txt.tss`) covering ASCII, Chinese, Japanese, Korean, European, supplementary Unicode, and mixed content.
+
+## Self-Test
+
+```bash
+go run ./cmd/selftest/
+```
+
+Runs UTF-T encode/decode verification against known test vectors and round-trip tests.
+
+## Library
+
+The `tss/` package can be used as a standalone Go library:
+
+```go
+import "tss-decode/tss"
+
+// Decode
+dec := tss.NewDecoder()
+text, _ := dec.Decode(tssBytes)
+
+// Encode
+enc := tss.NewEncoder()
+tssBytes, _ := enc.Encode(text)
+
+// Legacy CJK encoding
+enc.SetMode(tss.LegacyLocale, tss.LocaleCJK)
+tssBytes, _ := enc.Encode(text)
+```
+
+## Files
+
+| File | Description |
+|------|-------------|
+| `main.go` | CLI entry point (decode/encode) |
+| `tss/` | Core library |
+| `gen/main.go` | Test data generator |
+| `cmd/selftest/main.go` | Self-test tool |
+| `testdata/` | Generated test fixtures |
+| `TSS-SPEC.md` | TSS/UTF-T encoding specification |
+| `TSSEncoding.txt` | Original Baan TSS spec |
+| `UTF-T-Encoding.txt` | Original Baan UTF-T spec |
+| `README.md` | This file |
+| `README-ZH.md` | Chinese version |
