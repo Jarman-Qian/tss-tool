@@ -4,6 +4,10 @@ Bidirectional conversion between TSS-encoded binary files and UTF-8 text, for In
 
 For the TSS/UTF-T encoding specification, see [TSS-SPEC.md](TSS-SPEC.md).
 
+## When to Use
+
+If your Infor LN `.bc` source files or logs display as garbled text, they may be TSS-encoded. Use the `decode` command to restore them to readable UTF-8.
+
 ## Install
 
 ```bash
@@ -48,7 +52,7 @@ tss-tool encode input.txt --mode legacy --locale cjk
 | `--charset <cs>` | Charset for ISO 8859 range (decode)               | `windows-1252`               |
 | `--mode`         | Encode mode:`unicode` or `legacy`                 | `unicode`                    |
 | `--locale`       | Legacy locale:`latin`, `greek`, `cyrillic`, `cjk` | `latin`                      |
-| `--lang zh\|en`  | Help language                                     | auto-detect from`LANG`       |
+| `--lang zh\|en`  | Help language                                     | auto-detect from OS          |
 
 ### Language
 
@@ -56,11 +60,11 @@ tss-tool encode input.txt --mode legacy --locale cjk
 # Chinese help
 tss-tool --lang zh
 
-# English help (default)
+# English help
 tss-tool --lang en
 ```
 
-Auto-detects `zh` from `LANG` environment variable (e.g., `LANG=zh_CN.UTF-8`).
+Automatically detects the system language: reads `LANG` on Unix/Linux, queries the OS display language on Windows. Manually passing `--lang zh|en` takes priority.
 
 ## Test Data Generator
 

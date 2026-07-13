@@ -23,7 +23,7 @@ if (-not (Test-Path $distDir)) {
 Push-Location $projectRoot
 try {
     $env:CGO_ENABLED = "0"
-    go build -ldflags "-s -w" -o $outputPath .
+    go build -ldflags "-s -w" -o $outputPath ./cmd/tss-tool
 
     if ($LASTEXITCODE -ne 0) {
         throw "go build failed with exit code $LASTEXITCODE"

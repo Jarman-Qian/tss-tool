@@ -91,6 +91,10 @@ func detectLang() lang {
 	if strings.HasPrefix(strings.ToLower(langEnv), "zh") {
 		return langZH
 	}
+	// Windows: 通过系统 API 检测用户界面语言
+	if osLang := detectOSLang(); osLang == "zh" {
+		return langZH
+	}
 	return langEN
 }
 

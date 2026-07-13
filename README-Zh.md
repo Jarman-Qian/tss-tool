@@ -4,6 +4,10 @@ Infor LN/Baan 3GL `.bc` 源文件的 TSS 编码与 UTF-8 文本之间的双向�
 
 TSS/UTF-T 编码规范详见 [TSS-SPEC.md](TSS-SPEC.md)。
 
+## 适用场景
+
+如果你从 Infor LN 导出的 `.bc` 源码或日志文件显示为乱码，可能是 TSS 编码导致的。使用 `decode` 命令即可将其还原为可读的 UTF-8 文本。
+
 ## 安装
 
 ```bash
@@ -41,14 +45,14 @@ tss-tool encode input.txt --mode legacy --locale cjk
 
 ### 选项
 
-| 标志 | 说明 | 默认值 |
-|------|------|--------|
-| `-o <file>` | 输出文件路径 | `<input>.bc` / `<input>.tss` |
-| `--stats` | 显示编解码统计 | `false` |
-| `--charset <cs>` | ISO 8859 区域的字符集（解码） | `windows-1252` |
-| `--mode` | 编码模式：`unicode` 或 `legacy` | `unicode` |
-| `--locale` | Legacy 区域：`latin`、`greek`、`cyrillic`、`cjk` | `latin` |
-| `--lang zh\|en` | 帮助语言 | 自动检测 `LANG` |
+| 标志             | 说明                                             | 默认值                       |
+| ---------------- | ------------------------------------------------ | ---------------------------- |
+| `-o <file>`      | 输出文件路径                                     | `<input>.bc` / `<input>.tss` |
+| `--stats`        | 显示编解码统计                                   | `false`                      |
+| `--charset <cs>` | ISO 8859 区域的字符集（解码）                    | `windows-1252`               |
+| `--mode`         | 编码模式：`unicode` 或 `legacy`                  | `unicode`                    |
+| `--locale`       | Legacy 区域：`latin`、`greek`、`cyrillic`、`cjk` | `latin`                      |
+| `--lang zh\|en`  | 帮助语言                                         | 自动检测操作系统语言         |
 
 ### 语言切换
 
@@ -60,7 +64,7 @@ tss-tool --lang zh
 tss-tool --lang en
 ```
 
-自动检测 `LANG` 环境变量中的 `zh`（如 `LANG=zh_CN.UTF-8`）。
+自动检测操作系统语言：Unix/Linux 读取 `LANG` 环境变量，Windows 读取系统显示语言。手动指定 `--lang zh|en` 优先。
 
 ## 测试数据生成
 
@@ -100,13 +104,13 @@ tssBytes, _ := enc.Encode(text)
 
 ## 文件说明
 
-| 文件 | 说明 |
-|------|------|
-| `main.go` | CLI 入口（decode/encode） |
-| `tss/` | 核心库 |
-| `gen/main.go` | 测试数据生成器 |
-| `cmd/selftest/main.go` | 自检工具 |
-| `testdata/` | 生成的测试数据 |
-| `TSS-SPEC.md` | TSS/UTF-T 编码规范 |
-| `README.md` | 英文文档 |
-| `README-ZH.md` | 本文件（中文） |
+| 文件                   | 说明                      |
+| ---------------------- | ------------------------- |
+| `main.go`              | CLI 入口（decode/encode） |
+| `tss/`                 | 核心库                    |
+| `gen/main.go`          | 测试数据生成器            |
+| `cmd/selftest/main.go` | 自检工具                  |
+| `testdata/`            | 生成的测试数据            |
+| `TSS-SPEC.md`          | TSS/UTF-T 编码规范        |
+| `README.md`            | 英文文档                  |
+| `README-ZH.md`         | 本文件（中文）            |
