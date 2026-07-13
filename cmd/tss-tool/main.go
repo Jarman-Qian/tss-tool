@@ -41,6 +41,8 @@ var msg = map[lang]map[string]string{
 示例:
   tss-tool decode input.bc -o output.bc --stats
   tss-tool encode input.txt -o output.bc
+
+仓库: https://github.com/Jarman-Qian/tss-tool
 `,
 		"decode_use":     "用法: tss-tool decode [options] <input...>",
 		"encode_use":     "用法: tss-tool encode [options] <input...>",
@@ -69,6 +71,8 @@ Options:
 Examples:
   tss-tool decode input.bc -o output.bc --stats
   tss-tool encode input.txt -o output.bc
+
+Repo: https://github.com/Jarman-Qian/tss-tool
 `,
 		"decode_use":     "Usage: tss-tool decode [options] <input...>",
 		"encode_use":     "Usage: tss-tool encode [options] <input...>",
