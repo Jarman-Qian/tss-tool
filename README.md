@@ -88,7 +88,7 @@ Runs UTF-T encode/decode verification against known test vectors and round-trip 
 The `tss/` package can be used as a standalone Go library:
 
 ```go
-import "tss-decode/tss"
+import "tss-tool/tss"
 
 // Decode
 dec := tss.NewDecoder()

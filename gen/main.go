@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"tss-decode/tss"
+	"tss-tool/tss"
 )
 
 // 多语言测试数据样本

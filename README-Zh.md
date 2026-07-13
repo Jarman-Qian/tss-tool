@@ -87,7 +87,7 @@ go run ./cmd/selftest/
 `tss/` 包可作为独立的 Go 库使用：
 
 ```go
-import "tss-decode/tss"
+import "tss-tool/tss"
 
 // 解码
 dec := tss.NewDecoder()

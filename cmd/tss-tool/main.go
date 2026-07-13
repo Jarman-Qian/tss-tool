@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"tss-decode/tss"
+	"tss-tool/tss"
 )
 
 // ============================================================================

@@ -1,4 +1,4 @@
-module tss-decode
+module tss-tool
 
 go 1.25.5
 

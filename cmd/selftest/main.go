@@ -5,7 +5,7 @@ import (
 	"os"
 	"strings"
 
-	"tss-decode/tss"
+	"tss-tool/tss"
 )
 
 func main() {
