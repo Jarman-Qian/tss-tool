@@ -83,8 +83,11 @@ Examples:
 
 func detectLang() lang {
 	for _, arg := range os.Args {
-		if strings.HasPrefix(arg, "--lang=") && strings.Contains(arg, "zh") {
-			return langZH
+		if strings.HasPrefix(arg, "--lang=") {
+			if strings.Contains(arg, "zh") {
+				return langZH
+			}
+			return langEN
 		}
 	}
 	langEnv := os.Getenv("LANG")
@@ -121,8 +124,12 @@ func main() {
 			continue
 		}
 		if a == "--lang" {
-			if i+1 < len(args) && strings.Contains(args[i+1], "zh") {
-				lang = langZH
+			if i+1 < len(args) {
+				if strings.Contains(args[i+1], "zh") {
+					lang = langZH
+				} else {
+					lang = langEN
+				}
 			}
 			skipNext = true
 			continue
@@ -130,6 +137,8 @@ func main() {
 		if strings.HasPrefix(a, "--lang=") {
 			if strings.Contains(a, "zh") {
 				lang = langZH
+			} else {
+				lang = langEN
 			}
 			continue
 		}
