@@ -207,7 +207,13 @@ func cmdDecode(lang lang, args []string) {
 
 		outPath := *output
 		if outPath == "" {
-			outPath = input + ".bc"
+			ext := filepath.Ext(input)
+			if ext != "" {
+				base := strings.TrimSuffix(input, ext)
+				outPath = base + "-decoded" + ext
+			} else {
+				outPath = input + "-decoded"
+			}
 		}
 
 		data, err := os.ReadFile(input)

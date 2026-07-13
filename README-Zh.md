@@ -1,6 +1,6 @@
 # TSS 编码/解码工具
 
-Infor LN/Baan 3GL `.bc` 源文件的 TSS 编码与 UTF-8 文本之间的双向转换工具。
+Infor LN/Baan 3GL `.bc` 源文件的 TSS 编码与 UTF-8 文本之间的双向转换工具。参考 Infor ES Programmers Guide 开发。
 
 TSS/UTF-T 编码规范详见 [TSS-SPEC.md](TSS-SPEC.md)。
 
@@ -108,7 +108,5 @@ tssBytes, _ := enc.Encode(text)
 | `cmd/selftest/main.go` | 自检工具 |
 | `testdata/` | 生成的测试数据 |
 | `TSS-SPEC.md` | TSS/UTF-T 编码规范 |
-| `TSSEncoding.txt` | Baan TSS 原始规范 |
-| `UTF-T-Encoding.txt` | Baan UTF-T 原始规范 |
 | `README.md` | 英文文档 |
 | `README-ZH.md` | 本文件（中文） |

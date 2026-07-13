@@ -1,6 +1,6 @@
 # TSS Encode/Decode Tool
 
-Bidirectional conversion between TSS-encoded binary files and UTF-8 text, for Infor LN/Baan 3GL `.bc` source files.
+Bidirectional conversion between TSS-encoded binary files and UTF-8 text, for Infor LN/Baan 3GL `.bc` source files. Developed with reference to the Infor ES Programmers Guide.
 
 For the TSS/UTF-T encoding specification, see [TSS-SPEC.md](TSS-SPEC.md).
 
@@ -41,14 +41,14 @@ tss-tool encode input.txt --mode legacy --locale cjk
 
 ### Options
 
-| Flag | Description | Default |
-|------|-------------|---------|
-| `-o <file>` | Output file path | `<input>.bc` / `<input>.tss` |
-| `--stats` | Show encode/decode statistics | `false` |
-| `--charset <cs>` | Charset for ISO 8859 range (decode) | `windows-1252` |
-| `--mode` | Encode mode: `unicode` or `legacy` | `unicode` |
-| `--locale` | Legacy locale: `latin`, `greek`, `cyrillic`, `cjk` | `latin` |
-| `--lang zh\|en` | Help language | auto-detect from `LANG` |
+| Flag             | Description                                       | Default                      |
+| ---------------- | ------------------------------------------------- | ---------------------------- |
+| `-o <file>`      | Output file path                                  | `<input>.bc` / `<input>.tss` |
+| `--stats`        | Show encode/decode statistics                     | `false`                      |
+| `--charset <cs>` | Charset for ISO 8859 range (decode)               | `windows-1252`               |
+| `--mode`         | Encode mode:`unicode` or `legacy`                 | `unicode`                    |
+| `--locale`       | Legacy locale:`latin`, `greek`, `cyrillic`, `cjk` | `latin`                      |
+| `--lang zh\|en`  | Help language                                     | auto-detect from`LANG`       |
 
 ### Language
 
@@ -101,15 +101,13 @@ tssBytes, _ := enc.Encode(text)
 
 ## Files
 
-| File | Description |
-|------|-------------|
-| `main.go` | CLI entry point (decode/encode) |
-| `tss/` | Core library |
-| `gen/main.go` | Test data generator |
-| `cmd/selftest/main.go` | Self-test tool |
-| `testdata/` | Generated test fixtures |
-| `TSS-SPEC.md` | TSS/UTF-T encoding specification |
-| `TSSEncoding.txt` | Original Baan TSS spec |
-| `UTF-T-Encoding.txt` | Original Baan UTF-T spec |
-| `README.md` | This file |
-| `README-ZH.md` | Chinese version |
+| File                   | Description                      |
+| ---------------------- | -------------------------------- |
+| `main.go`              | CLI entry point (decode/encode)  |
+| `tss/`                 | Core library                     |
+| `gen/main.go`          | Test data generator              |
+| `cmd/selftest/main.go` | Self-test tool                   |
+| `testdata/`            | Generated test fixtures          |
+| `TSS-SPEC.md`          | TSS/UTF-T encoding specification |
+| `README.md`            | This file                        |
+| `README-ZH.md`         | Chinese version                  |
