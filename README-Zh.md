@@ -1,5 +1,7 @@
 # TSS 编码/解码工具
 
+[![en](https://img.shields.io/badge/README-English-blue)](README.md)
+
 Infor LN/Baan 3GL `.bc` 源文件的 TSS 编码与 UTF-8 文本之间的双向转换工具。参考 Infor ES Programmers Guide 开发。
 
 TSS/UTF-T 编码规范详见 [TSS-SPEC.md](TSS-SPEC.md)。

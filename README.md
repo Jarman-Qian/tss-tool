@@ -1,5 +1,7 @@
 # TSS Encode/Decode Tool
 
+[![zh-CN](https://img.shields.io/badge/README-中文-red)](README-Zh.md)
+
 Bidirectional conversion between TSS-encoded binary files and UTF-8 text, for Infor LN/Baan 3GL `.bc` source files. Developed with reference to the Infor ES Programmers Guide.
 
 For the TSS/UTF-T encoding specification, see [TSS-SPEC.md](TSS-SPEC.md).
