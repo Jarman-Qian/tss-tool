@@ -162,7 +162,7 @@ func main() {
 	case "encode":
 		cmdEncode(lang, cmdArgs)
 	default:
-		fmt.Fprintf(os.Stderr, lm(lang, "unknown_cmd", command)+"\n")
+		fmt.Fprint(os.Stderr, lm(lang, "unknown_cmd", command)+"\n")
 		os.Exit(1)
 	}
 }
@@ -214,7 +214,7 @@ func cmdDecode(lang lang, args []string) {
 
 	for _, input := range inputs {
 		if _, err := os.Stat(input); os.IsNotExist(err) {
-			fmt.Fprintf(os.Stderr, lm(lang, "file_not_found", input)+"\n")
+			fmt.Fprint(os.Stderr, lm(lang, "file_not_found", input)+"\n")
 			continue
 		}
 
@@ -248,8 +248,8 @@ func cmdDecode(lang lang, args []string) {
 			continue
 		}
 
-		fmt.Printf(lm(lang, "decoding", input, outPath)+"\n")
-		fmt.Printf(lm(lang, "done", len(data), len([]rune(result)))+"\n")
+		fmt.Print(lm(lang, "decoding", input, outPath)+"\n")
+		fmt.Print(lm(lang, "done", len(data), len([]rune(result)))+"\n")
 
 		if *stats {
 			fmt.Print(dec.Stats.Report())
@@ -303,7 +303,7 @@ func cmdEncode(lang lang, args []string) {
 
 	for _, input := range inputs {
 		if _, err := os.Stat(input); os.IsNotExist(err) {
-			fmt.Fprintf(os.Stderr, lm(lang, "file_not_found", input)+"\n")
+			fmt.Fprint(os.Stderr, lm(lang, "file_not_found", input)+"\n")
 			continue
 		}
 
@@ -331,8 +331,8 @@ func cmdEncode(lang lang, args []string) {
 			continue
 		}
 
-		fmt.Printf(lm(lang, "encoding", input, outPath)+"\n")
-		fmt.Printf(lm(lang, "done", len([]rune(string(text))), len(result))+"\n")
+		fmt.Print(lm(lang, "encoding", input, outPath)+"\n")
+		fmt.Print(lm(lang, "done", len([]rune(string(text))), len(result))+"\n")
 
 		if *stats {
 			fmt.Print(enc.Stats.Report())
