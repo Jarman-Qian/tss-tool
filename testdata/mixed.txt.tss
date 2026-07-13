@@ -1,8 +1,8 @@
 |* apprv8510m000-›½Ø›½Ö¾›½Ç¥›½§ã›½²„›½è†›¾ŸÇ›¾š¦
 |* Main table apprv810 ›½Äù›¾£Ï›½Ø›½Ö¾OA›½Ç¥›½§ã›¾è›½²´, Form Type 4
 |**20241014 developer    ›½Ø›½Ö¾›½ê³›¾—÷›½¦Õ›¾Ì›½‹›½¥¡›½²„›½è†
-|**›¾è tfcmg101.amnt :apprv11.ban3
-|**›¾«¢›½Êğ:update.tfcmg101.approved()
+|**›¾è example101.amnt :apprv11.ban3
+|**›¾«¢›½Êğ:update.example101.approved()
 
 declaration:
 	#include <bic_dam>

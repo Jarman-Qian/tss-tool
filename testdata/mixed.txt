@@ -1,8 +1,8 @@
 |* apprv8510m000-付款接口处理过账
 |* Main table apprv810 批量付款OA接口表头, Form Type 4
 |**20241014 developer    付款申请单行事务处理
-|**表 tfcmg101.amnt :apprv11.ban3
-|**関数:update.tfcmg101.approved()
+|**表 example101.amnt :apprv11.ban3
+|**関数:update.example101.approved()
 
 declaration:
 	#include <bic_dam>
